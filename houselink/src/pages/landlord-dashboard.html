@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landlord dashboard — HouseLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/design-system.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dash-shell">
+  <aside class="dash-sidebar">
+    <div>
+      <a class="brand" href="../index.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 11L12 4L21 11" stroke="#C08A3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 10V19.5C5 19.7761 5.22386 20 5.5 20H9.5C9.77614 20 10 19.7761 10 19.5V14.5C10 14.2239 10.2239 14 10.5 14H13.5C13.7761 14 14 14.2239 14 14.5V19.5C14 19.7761 14.2239 20 14.5 20H18.5C18.7761 20 19 19.7761 19 19.5V10" stroke="#F1ECE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        HouseLink
+      </a>
+      <nav class="dash-nav">
+        <a href="#" class="active">My properties</a>
+        <a href="#requestsSection">Booking requests</a>
+        <a href="../index.html">View marketplace</a>
+      </nav>
+    </div>
+    <a href="#" id="logoutBtn" style="color:var(--text-light-muted); font-size:0.88rem;">Log out</a>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow" style="color:var(--brass-dark);">Landlord dashboard</span>
+        <h1>Your properties</h1>
+      </div>
+      <button class="btn-brass" id="newListingBtn">+ Add a listing</button>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><span class="eyebrow">Listings</span><div class="num" id="statListings">–</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><span class="eyebrow">Available</span><div class="num" id="statAvailable">–</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><span class="eyebrow">Booked</span><div class="num" id="statBooked">–</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><span class="eyebrow">Pending requests</span><div class="num" id="statPending">–</div></div>
+      </div>
+    </div>
+
+    <!-- New listing form (hidden until "+ Add a listing" is clicked) -->
+    <div id="newListingForm" style="display:none; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:1.5rem; margin-bottom:2rem;">
+      <h3 style="font-size:1.05rem; margin-bottom:1rem;">New listing</h3>
+      <div class="row g-3">
+        <div class="col-md-6 form-field"><label>Title</label><input type="text" id="fTitle" placeholder="Sunny 2-bedroom house, Kansanga"></div>
+        <div class="col-md-3 form-field"><label>City</label><input type="text" id="fCity" placeholder="Kampala"></div>
+        <div class="col-md-3 form-field"><label>Property type</label>
+          <select id="fType"><option value="room">Room</option><option value="house">House</option><option value="apartment">Apartment</option></select>
+        </div>
+        <div class="col-md-3 form-field"><label>Price</label><input type="number" id="fPrice" placeholder="450000"></div>
+        <div class="col-md-3 form-field"><label>Period</label>
+          <select id="fPeriod"><option value="month">Per month</option><option value="week">Per week</option><option value="night">Per night</option></select>
+        </div>
+        <div class="col-md-3 form-field"><label>Bedrooms</label><input type="number" id="fBedrooms" value="1" min="0"></div>
+        <div class="col-md-3 form-field d-flex align-items-end"><button class="btn-brass w-100" id="saveListingBtn">Save listing</button></div>
+        <div class="col-12 form-field"><label>Description</label><input type="text" id="fDescription" placeholder="A few sentences about the place…"></div>
+        <div class="col-12 form-field">
+          <label>Location — click the map to drop a pin, drag to adjust</label>
+          <div id="pickerMap" style="height:260px; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--line); background:var(--plaster-2);"></div>
+          <p id="pickerCoords" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">No location pinned yet.</p>
+        </div>
+      </div>
+      <div id="listingFormError" style="display:none; color:var(--rust); font-family:var(--font-mono); font-size:0.85rem;"></div>
+    </div>
+
+    <div class="table-responsive mb-5">
+      <table class="dash-table">
+        <thead><tr><th>Listing</th><th>City</th><th>Price</th><th>Status</th><th></th></tr></thead>
+        <tbody id="listingsTableBody">
+          <tr><td colspan="5" class="empty-state">Loading your listings…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="requestsSection">
+      <div class="dash-header"><h1 style="font-size:1.35rem;">Booking requests</h1></div>
+      <div class="table-responsive">
+        <table class="dash-table">
+          <thead><tr><th>Listing</th><th>Tenant</th><th>Move-in</th><th>Status</th><th></th></tr></thead>
+          <tbody id="bookingsTableBody">
+            <tr><td colspan="5" class="empty-state">Loading requests…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+  import { requireRole } from "../js/supabaseClient.js";
+  import { wireLogoutButton } from "../js/auth.js";
+  import { loadLandlordListings, createListing, removeListing } from "../js/listings.js";
+  import { loadLandlordBookings, decideBooking } from "../js/bookings.js";
+  import { initPickerMap } from "../js/maps.js";
+
+  wireLogoutButton("../index.html");
+
+  const profile = await requireRole("landlord", "login.html", "../index.html");
+  if (profile) {
+    await refreshListings();
+    await refreshBookings();
+  }
+
+  let pickedLat = null;
+  let pickedLng = null;
+  let pickerInitialized = false;
+
+  document.getElementById("newListingBtn").addEventListener("click", () => {
+    const form = document.getElementById("newListingForm");
+    const opening = form.style.display === "none";
+    form.style.display = opening ? "block" : "none";
+
+    if (opening && !pickerInitialized) {
+      pickerInitialized = true;
+      initPickerMap("pickerMap", {
+        onPick: (lat, lng) => {
+          pickedLat = lat;
+          pickedLng = lng;
+          document.getElementById("pickerCoords").textContent = `Pinned at ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        },
+      });
+    }
+  });
+
+  document.getElementById("saveListingBtn").addEventListener("click", async () => {
+    const errEl = document.getElementById("listingFormError");
+    errEl.style.display = "none";
+
+    const fields = {
+      title: document.getElementById("fTitle").value.trim(),
+      city: document.getElementById("fCity").value.trim(),
+      address: document.getElementById("fCity").value.trim(), // simple v1: reuse city if no separate address field is filled
+      property_type: document.getElementById("fType").value,
+      price: Number(document.getElementById("fPrice").value),
+      period: document.getElementById("fPeriod").value,
+      bedrooms: Number(document.getElementById("fBedrooms").value),
+      description: document.getElementById("fDescription").value.trim(),
+      latitude: pickedLat,
+      longitude: pickedLng,
+    };
+
+    if (!fields.title || !fields.city || !fields.price) {
+      errEl.textContent = "Title, city, and price are required.";
+      errEl.style.display = "block";
+      return;
+    }
+
+    const { error } = await createListing(profile.id, fields);
+    if (error) {
+      errEl.textContent = error.message;
+      errEl.style.display = "block";
+      return;
+    }
+
+    document.getElementById("newListingForm").style.display = "none";
+    pickedLat = null;
+    pickedLng = null;
+    document.getElementById("pickerCoords").textContent = "No location pinned yet.";
+    await refreshListings();
+  });
+
+  async function refreshListings() {
+    const listings = await loadLandlordListings(profile.id);
+    const tbody = document.getElementById("listingsTableBody");
+
+    document.getElementById("statListings").textContent = listings.length;
+    document.getElementById("statAvailable").textContent = listings.filter(l => l.status === "available").length;
+    document.getElementById("statBooked").textContent = listings.filter(l => l.status === "booked").length;
+
+    if (listings.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No listings yet — add your first property above.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = listings.map(l => `
+      <tr>
+        <td>${l.title}</td>
+        <td>${l.city}</td>
+        <td>${Number(l.price).toLocaleString("en-UG")} / ${l.period}</td>
+        <td><span class="badge-status badge-${l.status}">${l.status}</span></td>
+        <td>${l.status !== "removed" ? `<button class="btn-sm-outline" data-remove="${l.id}">Remove</button>` : ""}</td>
+      </tr>`).join("");
+
+    tbody.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Remove this listing? It will no longer be bookable.")) return;
+        await removeListing(btn.dataset.remove);
+        await refreshListings();
+      });
+    });
+  }
+
+  async function refreshBookings() {
+    const bookings = await loadLandlordBookings();
+    const tbody = document.getElementById("bookingsTableBody");
+
+    document.getElementById("statPending").textContent = bookings.filter(b => b.status === "pending").length;
+
+    if (bookings.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No booking requests yet.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = bookings.map(b => `
+      <tr>
+        <td>${b.listings?.title ?? "—"}</td>
+        <td>${b.profiles?.full_name ?? "—"}</td>
+        <td>${b.move_in_date ?? "Not specified"}</td>
+        <td><span class="badge-status badge-${b.status}">${b.status}</span></td>
+        <td>${b.status === "pending" ? `
+          <button class="btn-sm-brass" data-approve="${b.id}">Approve</button>
+          <button class="btn-sm-outline" data-reject="${b.id}">Reject</button>` : ""}</td>
+      </tr>`).join("");
+
+    tbody.querySelectorAll("[data-approve]").forEach(btn => {
+      btn.addEventListener("click", async () => { await decideBooking(btn.dataset.approve, "approved"); await refreshBookings(); await refreshListings(); });
+    });
+    tbody.querySelectorAll("[data-reject]").forEach(btn => {
+      btn.addEventListener("click", async () => { await decideBooking(btn.dataset.reject, "rejected"); await refreshBookings(); });
+    });
+  }
+</script>
+
+</body>
+</html>

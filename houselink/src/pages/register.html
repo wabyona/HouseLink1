@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up — HouseLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/design-system.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- Visual side -->
+  <div class="auth-visual">
+    <a class="brand" href="../index.html" style="font-size:1.15rem;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 11L12 4L21 11" stroke="#C08A3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 10V19.5C5 19.7761 5.22386 20 5.5 20H9.5C9.77614 20 10 19.7761 10 19.5V14.5C10 14.2239 10.2239 14 10.5 14H13.5C13.7761 14 14 14.2239 14 14.5V19.5C14 19.7761 14.2239 20 14.5 20H18.5C18.7761 20 19 19.7761 19 19.5V10" stroke="#F1ECE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      HouseLink
+    </a>
+    <div>
+      <span class="eyebrow" style="color:#D9BE8C;">Join HouseLink</span>
+      <h1 class="mt-3" style="font-size:2.1rem; max-width:16ch;">List a place, or find one.</h1>
+      <p style="color:rgba(241,236,225,0.68); max-width:34ch; margin-top:0.8rem;">One account type for tenants, one for landlords — pick the one that's you below.</p>
+    </div>
+    <p style="color:rgba(241,236,225,0.5); font-size:0.85rem; margin:0;">© 2026 HouseLink</p>
+  </div>
+
+  <!-- Form side -->
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="lede">Already have one? <a href="login.html" style="color:var(--brass-dark); font-weight:600;">Log in</a></p>
+
+      <form id="registerForm" novalidate>
+
+        <div class="role-toggle" role="radiogroup" aria-label="I am a">
+          <input type="radio" id="roleTenant" name="role" value="tenant" checked>
+          <label for="roleTenant">I'm a tenant</label>
+          <input type="radio" id="roleLandlord" name="role" value="landlord">
+          <label for="roleLandlord">I'm a landlord</label>
+        </div>
+
+        <div class="form-field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Jane Nakato" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+256 7XX XXX XXX">
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+        </div>
+
+        <div id="formError" class="mb-3" style="display:none; color:var(--rust); font-size:0.88rem; font-family:var(--font-mono);"></div>
+
+        <button type="submit" class="btn-brass w-100 py-2">Create account</button>
+      </form>
+
+      <p class="text-center mt-3" style="font-size:0.8rem; color:var(--text-muted);">
+        By signing up you agree to HouseLink's Terms and Privacy Policy.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="../js/auth.js"></script>
+
+</body>
+</html>

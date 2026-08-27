@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing — HouseLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/design-system.css">
+</head>
+<body>
+
+<nav class="hl-nav navbar navbar-expand-md py-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="brand" href="../index.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 11L12 4L21 11" stroke="#C08A3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 10V19.5C5 19.7761 5.22386 20 5.5 20H9.5C9.77614 20 10 19.7761 10 19.5V14.5C10 14.2239 10.2239 14 10.5 14H13.5C13.7761 14 14 14.2239 14 14.5V19.5C14 19.7761 14.2239 20 14.5 20H18.5C18.7761 20 19 19.7761 19 19.5V10" stroke="#F1ECE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      HouseLink
+    </a>
+    <div class="d-flex align-items-center gap-2">
+      <a class="nav-link" href="../index.html">Browse</a>
+      <a class="btn-ghost-light" href="login.html">Log in</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-5" id="listingDetail">
+  <a href="../index.html" style="color:var(--text-muted); font-size:0.9rem;">← Back to listings</a>
+
+  <div class="row g-5 mt-1">
+    <div class="col-12 col-lg-7">
+      <div class="listing-photo" style="height:340px; border-radius: var(--radius); background:linear-gradient(135deg,#CBB491,#9B845F);">
+        <span id="detailStatus" class="status-stamp available">Available</span>
+      </div>
+      <h1 id="detailTitle" class="mt-4" style="font-size:1.8rem;">Loading listing…</h1>
+      <p id="detailMeta" class="listing-meta" style="margin-top:0.4rem;"></p>
+      <hr style="border-color:var(--line); margin:1.5rem 0;">
+      <h3 style="font-size:1.1rem;" class="mb-2">About this place</h3>
+      <p id="detailDescription" style="color:var(--text-muted); line-height:1.65;"></p>
+
+      <h3 style="font-size:1.1rem;" class="mb-2 mt-4">Location</h3>
+      <div id="detailMap" style="height:280px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--plaster-2);"></div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div style="background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:1.75rem; position:sticky; top:1.5rem;">
+        <div id="detailPrice" class="listing-price" style="font-size:1.4rem; margin-bottom:1.25rem;"></div>
+
+        <div class="form-field">
+          <label for="moveInDate">Preferred move-in date</label>
+          <input type="date" id="moveInDate">
+        </div>
+        <div class="form-field">
+          <label for="bookingMessage">Message to the landlord (optional)</label>
+          <input type="text" id="bookingMessage" placeholder="Tell them a bit about yourself…">
+        </div>
+
+        <button id="bookBtn" class="btn-brass w-100 py-2 mt-2">Request to book</button>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin-top:0.75rem; margin-bottom:0;">No payment required to send a request — you'll only pay once the landlord approves and you arrange move-in.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="hl-footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+    <div class="brand">HouseLink</div>
+    <div class="d-flex gap-4">
+      <a href="../index.html">Browse</a>
+      <a href="login.html">Log in</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { loadListingDetail } from "../js/listings.js";
+  import { wireBookButton } from "../js/bookings.js";
+  loadListingDetail();
+  wireBookButton();
+</script>
+
+</body>
+</html>

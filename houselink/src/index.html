@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HouseLink — Find your next door</title>
+<meta name="description" content="Browse available rooms and houses posted directly by landlords. Request to book in a few clicks.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/design-system.css">
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<nav class="hl-nav navbar navbar-expand-md py-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 11L12 4L21 11" stroke="#C08A3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 10V19.5C5 19.7761 5.22386 20 5.5 20H9.5C9.77614 20 10 19.7761 10 19.5V14.5C10 14.2239 10.2239 14 10.5 14H13.5C13.7761 14 14 14.2239 14 14.5V19.5C14 19.7761 14.2239 20 14.5 20H18.5C18.7761 20 19 19.7761 19 19.5V10" stroke="#F1ECE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      HouseLink
+    </a>
+    <button class="navbar-toggler border-0 text-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="navMenu">
+      <div class="d-flex flex-column flex-md-row align-items-md-center gap-1 gap-md-2 mt-3 mt-md-0">
+        <a class="nav-link" href="index.html">Browse</a>
+        <a class="nav-link" href="#" title="Coming soon">List a property</a>
+        <a class="btn-ghost-light" href="pages/login.html">Log in</a>
+        <a class="btn-brass" href="pages/register.html">Sign up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================= HERO / SEARCH ============================= -->
+<header class="hl-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#D9BE8C;">A marketplace for real, available places</span>
+    <h1 class="mt-3">Find your next door.</h1>
+    <p class="lede">Browse rooms and houses posted directly by landlords, with no middlemen — see what's actually still available, and request to book in a few clicks.</p>
+
+    <form class="hl-searchbar" role="search" aria-label="Search listings">
+      <select aria-label="City">
+        <option>Any city</option>
+        <option>Kampala</option>
+        <option>Entebbe</option>
+        <option>Jinja</option>
+        <option>Mbarara</option>
+      </select>
+      <div class="divider d-none d-md-block"></div>
+      <select aria-label="Property type">
+        <option>Any type</option>
+        <option>Room</option>
+        <option>House</option>
+        <option>Apartment</option>
+      </select>
+      <div class="divider d-none d-md-block"></div>
+      <select aria-label="Price range">
+        <option>Any price</option>
+        <option>Under 300,000 UGX / mo</option>
+        <option>300,000 – 700,000 UGX / mo</option>
+        <option>700,000+ UGX / mo</option>
+      </select>
+      <button type="submit" class="btn-brass ms-auto">Search listings</button>
+    </form>
+  </div>
+</header>
+
+<!-- ============================= LISTINGS ============================= -->
+<main class="container py-5">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Available now</span>
+      <h2>24 places waiting for a tenant</h2>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <span class="count">Sorted by newest first</span>
+      <button class="btn-outline-ink" id="mapToggleBtn" type="button" style="padding:0.4rem 0.9rem; font-size:0.82rem;">Map view</button>
+    </div>
+  </div>
+
+  <div id="browseMap" style="display:none; height:420px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--plaster-2); margin-bottom:1.5rem;"></div>
+
+  <div class="row g-4" id="listingsGrid">
+
+    <!-- Listing card 1 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-photo" style="background:linear-gradient(135deg,#CBB491,#9B845F);">
+          <div class="keyfob" title="House">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11L12 4L21 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10V19H10V14H14V19H19V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="status-stamp available">Available</span>
+        </div>
+        <div class="listing-body">
+          <h3>Sunny 2-bedroom house, Kansanga</h3>
+          <div class="listing-meta">Kampala <span class="dot"></span> House <span class="dot"></span> 2 bd</div>
+          <div class="listing-footer">
+            <div class="listing-price">450,000 <span>UGX / mo</span></div>
+            <a href="pages/listing-detail.html" class="listing-link">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listing card 2 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-photo" style="background:linear-gradient(135deg,#B7C4B1,#7C917A);">
+          <div class="keyfob" title="Room">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4V20" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <span class="status-stamp available">Available</span>
+        </div>
+        <div class="listing-body">
+          <h3>Furnished single room, Ntinda</h3>
+          <div class="listing-meta">Kampala <span class="dot"></span> Room <span class="dot"></span> 1 bd</div>
+          <div class="listing-footer">
+            <div class="listing-price">180,000 <span>UGX / mo</span></div>
+            <a href="pages/listing-detail.html" class="listing-link">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listing card 3 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-photo" style="background:linear-gradient(135deg,#C9B7C6,#8F7A93);">
+          <div class="keyfob" title="Apartment">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="3" width="14" height="18" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M9 8H10M14 8H15M9 12H10M14 12H15M9 16H10M14 16H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="status-stamp available">Available</span>
+        </div>
+        <div class="listing-body">
+          <h3>Modern studio apartment, Bugolobi</h3>
+          <div class="listing-meta">Kampala <span class="dot"></span> Apartment <span class="dot"></span> Studio</div>
+          <div class="listing-footer">
+            <div class="listing-price">620,000 <span>UGX / mo</span></div>
+            <a href="pages/listing-detail.html" class="listing-link">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listing card 4 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-photo" style="background:linear-gradient(135deg,#D3C2A0,#A88B5E);">
+          <div class="keyfob" title="House">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11L12 4L21 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10V19H10V14H14V19H19V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="status-stamp booked">Booked</span>
+        </div>
+        <div class="listing-body">
+          <h3>Family home with garden, Muyenga</h3>
+          <div class="listing-meta">Kampala <span class="dot"></span> House <span class="dot"></span> 3 bd</div>
+          <div class="listing-footer">
+            <div class="listing-price">900,000 <span>UGX / mo</span></div>
+            <a href="pages/listing-detail.html" class="listing-link">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listing card 5 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-photo" style="background:linear-gradient(135deg,#BFCBD6,#84939F);">
+          <div class="keyfob" title="Room">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4V20" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <span class="status-stamp available">Available</span>
+        </div>
+        <div class="listing-body">
+          <h3>Quiet room near campus, Wandegeya</h3>
+          <div class="listing-meta">Kampala <span class="dot"></span> Room <span class="dot"></span> 1 bd</div>
+          <div class="listing-footer">
+            <div class="listing-price">150,000 <span>UGX / mo</span></div>
+            <a href="pages/listing-detail.html" class="listing-link">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listing card 6 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-photo" style="background:linear-gradient(135deg,#D6C3B6,#A9855F);">
+          <div class="keyfob" title="Apartment">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="3" width="14" height="18" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M9 8H10M14 8H15M9 12H10M14 12H15M9 16H10M14 16H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="status-stamp available">Available</span>
+        </div>
+        <div class="listing-body">
+          <h3>2-bedroom apartment, Naalya</h3>
+          <div class="listing-meta">Kampala <span class="dot"></span> Apartment <span class="dot"></span> 2 bd</div>
+          <div class="listing-footer">
+            <div class="listing-price">550,000 <span>UGX / mo</span></div>
+            <a href="pages/listing-detail.html" class="listing-link">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="text-center mt-5">
+    <button class="btn-outline-ink">Load more listings</button>
+  </div>
+</main>
+
+<!-- ============================= HOW IT WORKS ============================= -->
+<section class="how-strip">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps, no middlemen</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-4 how-step">
+        <span class="eyebrow">Search</span>
+        <h4>Browse real, available places</h4>
+        <p>Filter by city, price, and property type to see only listings that are actually open right now.</p>
+      </div>
+      <div class="col-12 col-md-4 how-step">
+        <span class="eyebrow">Request</span>
+        <h4>Send a booking request</h4>
+        <p>Tell the landlord your move-in date and a short note. No payment required to ask.</p>
+      </div>
+      <div class="col-12 col-md-4 how-step">
+        <span class="eyebrow">Move in</span>
+        <h4>Get approved and move in</h4>
+        <p>Once a landlord approves your request, the place is reserved for you and taken off the market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="hl-footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+    <div>
+      <div class="brand mb-2">HouseLink</div>
+      <p class="mb-0">Connecting tenants and landlords, one door at a time.</p>
+    </div>
+    <div class="d-flex gap-4">
+      <a href="index.html">Browse</a>
+      <a href="#" title="Coming soon">List a property</a>
+      <a href="pages/login.html">Log in</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { loadListingsGrid, wireSearchForm, fetchAvailableListings } from "./js/listings.js";
+  import { initBrowseMap } from "./js/maps.js";
+
+  // If Supabase isn't configured yet (src/js/config.js placeholders), this
+  // fails quietly and the static demo cards above stay visible.
+  loadListingsGrid();
+  wireSearchForm();
+
+  const mapToggleBtn = document.getElementById("mapToggleBtn");
+  const mapContainer = document.getElementById("browseMap");
+  const grid = document.getElementById("listingsGrid");
+  let mapLoaded = false;
+
+  mapToggleBtn.addEventListener("click", async () => {
+    const showingMap = mapContainer.style.display !== "none";
+    if (showingMap) {
+      mapContainer.style.display = "none";
+      grid.style.display = "";
+      mapToggleBtn.textContent = "Map view";
+      return;
+    }
+
+    mapContainer.style.display = "block";
+    grid.style.display = "none";
+    mapToggleBtn.textContent = "Grid view";
+
+    if (!mapLoaded) {
+      mapContainer.innerHTML = `<p style="padding:1rem; color:var(--text-muted); font-size:0.85rem;">Loading map…</p>`;
+      const listings = await fetchAvailableListings();
+      mapContainer.innerHTML = "";
+      if (listings) await initBrowseMap("browseMap", listings);
+      mapLoaded = true;
+    }
+  });
+</script>
+
+</body>
+</html>

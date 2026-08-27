@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — HouseLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/design-system.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dash-shell">
+  <aside class="dash-sidebar">
+    <div>
+      <a class="brand" href="../index.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 11L12 4L21 11" stroke="#C08A3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 10V19.5C5 19.7761 5.22386 20 5.5 20H9.5C9.77614 20 10 19.7761 10 19.5V14.5C10 14.2239 10.2239 14 10.5 14H13.5C13.7761 14 14 14.2239 14 14.5V19.5C14 19.7761 14.2239 20 14.5 20H18.5C18.7761 20 19 19.7761 19 19.5V10" stroke="#F1ECE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        HouseLink
+      </a>
+      <nav class="dash-nav">
+        <a href="#" class="active">Overview</a>
+        <a href="#usersSection">Users</a>
+        <a href="#listingsSection">Listings</a>
+      </nav>
+    </div>
+    <a href="#" id="logoutBtn" style="color:var(--text-light-muted); font-size:0.88rem;">Log out</a>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow" style="color:var(--brass-dark);">Admin</span>
+        <h1>Platform overview</h1>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-md-4"><div class="stat-card"><span class="eyebrow">Total users</span><div class="num" id="statUsers">–</div></div></div>
+      <div class="col-6 col-md-4"><div class="stat-card"><span class="eyebrow">Total listings</span><div class="num" id="statListings">–</div></div></div>
+      <div class="col-6 col-md-4"><div class="stat-card"><span class="eyebrow">Total bookings</span><div class="num" id="statBookings">–</div></div></div>
+    </div>
+
+    <div id="usersSection" class="mb-5">
+      <div class="dash-header"><h1 style="font-size:1.35rem;">Users</h1></div>
+      <div class="table-responsive">
+        <table class="dash-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th></th></tr></thead>
+          <tbody id="usersTableBody"><tr><td colspan="4" class="empty-state">Loading users…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="listingsSection">
+      <div class="dash-header"><h1 style="font-size:1.35rem;">Listings</h1></div>
+      <div class="table-responsive">
+        <table class="dash-table">
+          <thead><tr><th>Title</th><th>Landlord</th><th>City</th><th>Status</th><th></th></tr></thead>
+          <tbody id="listingsTableBody"><tr><td colspan="5" class="empty-state">Loading listings…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+  import { requireRole } from "../js/supabaseClient.js";
+  import { wireLogoutButton } from "../js/auth.js";
+  import { loadAllUsers, loadAllListings, loadPlatformStats, suspendUser, forceRemoveListing } from "../js/admin.js";
+
+  wireLogoutButton("../index.html");
+
+  const profile = await requireRole("admin", "login.html", "../index.html");
+  if (profile) {
+    const stats = await loadPlatformStats();
+    document.getElementById("statUsers").textContent = stats.userCount;
+    document.getElementById("statListings").textContent = stats.listingCount;
+    document.getElementById("statBookings").textContent = stats.bookingCount;
+
+    await refreshUsers();
+    await refreshListings();
+  }
+
+  async function refreshUsers() {
+    const users = await loadAllUsers();
+    document.getElementById("usersTableBody").innerHTML = users.map(u => `
+      <tr>
+        <td>${u.full_name || "—"}</td>
+        <td><span class="badge-status badge-approved">${u.role}</span></td>
+        <td>${u.phone || "—"}</td>
+        <td>${u.role !== "admin" ? `<button class="btn-sm-outline" data-suspend="${u.id}">Suspend</button>` : ""}</td>
+      </tr>`).join("") || `<tr><td colspan="4" class="empty-state">No users yet.</td></tr>`;
+
+    document.querySelectorAll("[data-suspend]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Suspend this user's account?")) return;
+        const { error } = await suspendUser(btn.dataset.suspend);
+        if (error) alert(`Couldn't suspend user: ${error}\n\n(This requires the Worker API to be deployed — see workers/api/README.md)`);
+        else await refreshUsers();
+      });
+    });
+  }
+
+  async function refreshListings() {
+    const listings = await loadAllListings();
+    document.getElementById("listingsTableBody").innerHTML = listings.map(l => `
+      <tr>
+        <td>${l.title}</td>
+        <td>${l.profiles?.full_name ?? "—"}</td>
+        <td>${l.city}</td>
+        <td><span class="badge-status badge-${l.status}">${l.status}</span></td>
+        <td>${l.status !== "removed" ? `<button class="btn-sm-outline" data-remove="${l.id}">Force remove</button>` : ""}</td>
+      </tr>`).join("") || `<tr><td colspan="5" class="empty-state">No listings yet.</td></tr>`;
+
+    document.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Force-remove this listing for a policy violation?")) return;
+        const { error } = await forceRemoveListing(btn.dataset.remove);
+        if (error) alert(`Couldn't remove listing: ${error}`);
+        else await refreshListings();
+      });
+    });
+  }
+</script>
+
+</body>
+</html>

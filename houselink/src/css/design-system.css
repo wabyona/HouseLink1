@@ -1,0 +1,432 @@
+/* ============================================================================
+   HouseLink — Design System
+   Concept: the marketplace as a "row of doors" — every listing is a door
+   someone could walk through. Signature element: the brass key-tag on each
+   listing card, styled after a physical room-key fob.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  /* --- Color tokens --- */
+  --ink:        #16202B; /* dusk sky — dark surfaces, nav, hero */
+  --ink-2:      #1E2C39; /* raised dark surface (cards on ink) */
+  --ink-line:   rgba(241, 236, 225, 0.14);
+
+  --plaster:    #F1ECE1; /* painted plaster wall — light surface */
+  --plaster-2:  #E7DFCF; /* deeper plaster — section alternation */
+  --line:       rgba(27, 27, 24, 0.12);
+
+  --text-dark:  #211D17;
+  --text-muted: #5B564C;
+  --text-light: #F1ECE1;
+  --text-light-muted: rgba(241, 236, 225, 0.68);
+
+  --brass:      #C08A3E; /* the key — primary accent / CTA */
+  --brass-dark: #9C6F2E;
+  --brass-tint: #F3E4C8;
+
+  --moss:       #4F6B52; /* available */
+  --moss-tint:  #E3EAE0;
+  --rust:       #9C4A3B; /* booked / attention */
+  --rust-tint:  #F1DFDA;
+
+  /* --- Type --- */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* --- Radius / shadow --- */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-card: 0 1px 2px rgba(22, 32, 43, 0.06), 0 8px 24px rgba(22, 32, 43, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--plaster);
+  color: var(--text-dark);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   Nav
+   --------------------------------------------------------------------------- */
+.hl-nav {
+  background: var(--ink);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.hl-nav .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hl-nav .brand svg { flex-shrink: 0; }
+
+.hl-nav a.nav-link {
+  color: var(--text-light-muted);
+  font-size: 0.95rem;
+  padding: 0.5rem 0.9rem !important;
+  transition: color 0.15s ease;
+}
+.hl-nav a.nav-link:hover { color: var(--text-light); }
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+.btn-brass {
+  background: var(--brass);
+  border: 1px solid var(--brass);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.62rem 1.3rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.btn-brass:hover { background: var(--brass-dark); border-color: var(--brass-dark); color: var(--ink); }
+.btn-brass:active { transform: translateY(1px); }
+
+.btn-ghost-light {
+  background: transparent;
+  border: 1px solid var(--ink-line);
+  color: var(--text-light);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-ghost-light:hover { border-color: var(--brass); background: rgba(192, 138, 62, 0.1); color: var(--text-light); }
+
+.btn-outline-ink {
+  background: transparent;
+  border: 1.5px solid var(--text-dark);
+  color: var(--text-dark);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-outline-ink:hover { background: var(--text-dark); color: var(--plaster); }
+
+/* ---------------------------------------------------------------------------
+   Hero / search
+   --------------------------------------------------------------------------- */
+.hl-hero {
+  background: var(--ink);
+  color: var(--text-light);
+  padding: 4.5rem 0 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hl-hero::after {
+  content: "";
+  position: absolute;
+  right: -6%;
+  top: -20%;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,138,62,0.16) 0%, rgba(192,138,62,0) 70%);
+  pointer-events: none;
+}
+
+.hl-hero h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  max-width: 14ch;
+}
+
+.hl-hero p.lede {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  color: var(--text-light-muted);
+  max-width: 46ch;
+  margin-top: 1rem;
+}
+
+/* Search bar styled like a stamped ledger entry */
+.hl-searchbar {
+  background: var(--plaster);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 0.6rem;
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hl-searchbar select,
+.hl-searchbar input {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+}
+.hl-searchbar select:hover,
+.hl-searchbar input:hover { background: var(--plaster-2); }
+.hl-searchbar select:focus,
+.hl-searchbar input:focus { outline: none; background: var(--plaster-2); }
+
+.hl-searchbar .divider { width: 1px; background: var(--line); margin: 0.4rem 0.1rem; }
+
+/* ---------------------------------------------------------------------------
+   Section headers
+   --------------------------------------------------------------------------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+.section-head .eyebrow { color: var(--brass-dark); margin-bottom: 0.35rem; display: block; }
+.section-head h2 { font-size: 1.6rem; }
+.section-head .count { font-family: var(--font-mono); color: var(--text-muted); font-size: 0.85rem; }
+
+/* ---------------------------------------------------------------------------
+   Listing card — the signature element
+   --------------------------------------------------------------------------- */
+.listing-card {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: visible;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  height: 100%;
+}
+.listing-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+
+.listing-photo {
+  height: 190px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: linear-gradient(135deg, #C7B79A 0%, #A99873 100%);
+  position: relative;
+  overflow: hidden;
+}
+.listing-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Key-fob tag: hangs off the top-right corner of the photo, like a
+   physical room key tag — this is the recurring signature motif. */
+.keyfob {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  width: 46px;
+  height: 46px;
+  background: var(--brass);
+  border: 2px solid var(--plaster);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(22,32,43,0.25);
+  transform: rotate(-6deg);
+  z-index: 2;
+}
+.keyfob svg { width: 20px; height: 20px; color: var(--ink); }
+
+.status-stamp {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 5px;
+  z-index: 2;
+}
+.status-stamp.available { background: var(--moss-tint); color: var(--moss); border: 1px solid rgba(79,107,82,0.3); }
+.status-stamp.booked { background: var(--rust-tint); color: var(--rust); border: 1px solid rgba(156,74,59,0.3); }
+
+.listing-body { padding: 1.1rem 1.15rem 1.25rem; }
+.listing-body h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+.listing-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.listing-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
+
+.listing-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line);
+}
+.listing-price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--text-dark);
+}
+.listing-price span { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+
+.listing-link { font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: var(--brass-dark); }
+.listing-link:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------
+   How it works strip
+   --------------------------------------------------------------------------- */
+.how-strip { background: var(--plaster-2); padding: 3.5rem 0; }
+.how-step .eyebrow { color: var(--brass-dark); }
+.how-step h4 { font-size: 1.05rem; margin: 0.5rem 0 0.4rem; }
+.how-step p { color: var(--text-muted); font-size: 0.92rem; margin: 0; }
+
+/* ---------------------------------------------------------------------------
+   Footer
+   --------------------------------------------------------------------------- */
+.hl-footer {
+  background: var(--ink);
+  color: var(--text-light-muted);
+  padding: 2.75rem 0 2rem;
+  font-size: 0.88rem;
+}
+.hl-footer .brand { color: var(--text-light); font-family: var(--font-display); font-weight: 700; }
+.hl-footer a:hover { color: var(--text-light); }
+
+/* ---------------------------------------------------------------------------
+   Auth pages (login / register)
+   --------------------------------------------------------------------------- */
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .auth-shell { grid-template-columns: 1fr 1fr; }
+}
+.auth-visual {
+  background: var(--ink);
+  color: var(--text-light);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 900px) { .auth-visual { display: flex; } }
+.auth-visual::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  bottom: -20%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,138,62,0.16) 0%, rgba(192,138,62,0) 70%);
+}
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+.auth-card { width: 100%; max-width: 400px; }
+.auth-card h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+.auth-card p.lede { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+.form-field { margin-bottom: 1.1rem; }
+.form-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+.form-field input,
+.form-field select {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  background: #fff;
+  transition: border-color 0.15s ease;
+}
+.form-field input:focus,
+.form-field select:focus { outline: none; border-color: var(--brass); }
+
+.role-toggle { display: flex; gap: 0.6rem; margin-bottom: 1.3rem; }
+.role-toggle input { display: none; }
+.role-toggle label {
+  flex: 1;
+  text-align: center;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.role-toggle input:checked + label {
+  border-color: var(--brass);
+  background: var(--brass-tint);
+  color: var(--text-dark);
+}

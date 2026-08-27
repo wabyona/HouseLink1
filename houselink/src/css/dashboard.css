@@ -1,0 +1,66 @@
+/* ============================================================================
+   HouseLink — Dashboard shell (extends design-system.css)
+   ============================================================================ */
+
+.dash-shell { display: flex; min-height: 100vh; }
+
+.dash-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--ink);
+  color: var(--text-light);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .dash-shell { flex-direction: column; }
+  .dash-sidebar { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; }
+  .dash-sidebar .dash-nav { display: none; }
+}
+
+.dash-sidebar .brand { color: var(--text-light); font-family: var(--font-display); font-weight: 700; display:flex; align-items:center; gap:0.5rem; margin-bottom: 2.5rem; }
+.dash-nav a {
+  display: block;
+  color: var(--text-light-muted);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.2rem;
+}
+.dash-nav a.active { background: rgba(192,138,62,0.15); color: var(--brass); }
+.dash-nav a:hover { color: var(--text-light); }
+
+.dash-main { flex: 1; padding: 2.5rem clamp(1.25rem, 4vw, 3rem); background: var(--plaster); }
+
+.dash-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom: 2rem; }
+.dash-header h1 { font-size: 1.7rem; }
+
+.stat-card {
+  background:#fff; border:1px solid var(--line); border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+.stat-card .eyebrow { color: var(--text-muted); }
+.stat-card .num { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 600; margin-top: 0.3rem; }
+
+.dash-table { width:100%; border-collapse: separate; border-spacing: 0; background:#fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.dash-table th {
+  text-align:left; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-muted); background: var(--plaster-2); padding: 0.75rem 1rem; font-weight:600;
+}
+.dash-table td { padding: 0.85rem 1rem; border-top: 1px solid var(--line); font-size: 0.92rem; vertical-align: middle; }
+.dash-table tr:hover td { background: rgba(192,138,62,0.04); }
+
+.badge-status { font-family: var(--font-mono); font-size: 0.7rem; font-weight:600; padding: 0.25rem 0.55rem; border-radius: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge-pending { background:#F3E9D6; color:#8A6A2A; }
+.badge-approved, .badge-available { background: var(--moss-tint); color: var(--moss); }
+.badge-rejected, .badge-cancelled, .badge-removed, .badge-booked { background: var(--rust-tint); color: var(--rust); }
+
+.btn-sm-brass { background: var(--brass); color: var(--ink); border:none; font-family:var(--font-display); font-weight:600; font-size:0.8rem; padding: 0.35rem 0.75rem; border-radius:6px; }
+.btn-sm-outline { background: transparent; border:1px solid var(--line); color: var(--text-dark); font-family:var(--font-display); font-weight:600; font-size:0.8rem; padding: 0.35rem 0.75rem; border-radius:6px; }
+.btn-sm-outline:hover { border-color: var(--rust); color: var(--rust); }
+
+.empty-state { text-align:center; padding: 3rem 1rem; color: var(--text-muted); }

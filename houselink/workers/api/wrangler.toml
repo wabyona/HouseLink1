@@ -1,0 +1,14 @@
+name = "houselink-api"
+main = "index.js"
+compatibility_date = "2026-08-01"
+
+# Non-secret vars can go here directly. Secrets (below) are set via
+# `wrangler secret put <NAME>` and must NEVER be committed to this file.
+[vars]
+SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co"
+SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY"
+EMAIL_FROM = "HouseLink <notifications@yourdomain.com>"
+
+# Secrets — set these from the command line, once per environment:
+#   wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   wrangler secret put RESEND_API_KEY

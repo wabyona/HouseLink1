@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My bookings — HouseLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/design-system.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dash-shell">
+  <aside class="dash-sidebar">
+    <div>
+      <a class="brand" href="../index.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 11L12 4L21 11" stroke="#C08A3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 10V19.5C5 19.7761 5.22386 20 5.5 20H9.5C9.77614 20 10 19.7761 10 19.5V14.5C10 14.2239 10.2239 14 10.5 14H13.5C13.7761 14 14 14.2239 14 14.5V19.5C14 19.7761 14.2239 20 14.5 20H18.5C18.7761 20 19 19.7761 19 19.5V10" stroke="#F1ECE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        HouseLink
+      </a>
+      <nav class="dash-nav">
+        <a href="#" class="active">My bookings</a>
+        <a href="../index.html">Browse listings</a>
+      </nav>
+    </div>
+    <a href="#" id="logoutBtn" style="color:var(--text-light-muted); font-size:0.88rem;">Log out</a>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow" style="color:var(--brass-dark);">Tenant dashboard</span>
+        <h1>Your booking requests</h1>
+      </div>
+      <a href="../index.html" class="btn-outline-ink">Browse more listings</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><span class="eyebrow">Pending</span><div class="num" id="statPending">–</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><span class="eyebrow">Approved</span><div class="num" id="statApproved">–</div></div>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="dash-table">
+        <thead><tr><th>Listing</th><th>City</th><th>Move-in</th><th>Status</th><th></th></tr></thead>
+        <tbody id="bookingsTableBody">
+          <tr><td colspan="5" class="empty-state">Loading your bookings…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+  import { requireRole } from "../js/supabaseClient.js";
+  import { wireLogoutButton } from "../js/auth.js";
+  import { loadTenantBookings, cancelBooking } from "../js/bookings.js";
+
+  wireLogoutButton("../index.html");
+
+  const profile = await requireRole("tenant", "login.html", "../index.html");
+  if (profile) await refresh();
+
+  async function refresh() {
+    const bookings = await loadTenantBookings(profile.id);
+    const tbody = document.getElementById("bookingsTableBody");
+
+    document.getElementById("statPending").textContent = bookings.filter(b => b.status === "pending").length;
+    document.getElementById("statApproved").textContent = bookings.filter(b => b.status === "approved").length;
+
+    if (bookings.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No booking requests yet — <a href="../index.html" style="color:var(--brass-dark); font-weight:600;">browse listings</a> to get started.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = bookings.map(b => `
+      <tr>
+        <td>${b.listings?.title ?? "—"}</td>
+        <td>${b.listings?.city ?? "—"}</td>
+        <td>${b.move_in_date ?? "Not specified"}</td>
+        <td><span class="badge-status badge-${b.status}">${b.status}</span></td>
+        <td>${b.status === "pending" ? `<button class="btn-sm-outline" data-cancel="${b.id}">Cancel</button>` : ""}</td>
+      </tr>`).join("");
+
+    tbody.querySelectorAll("[data-cancel]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Cancel this booking request?")) return;
+        await cancelBooking(btn.dataset.cancel);
+        await refresh();
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
